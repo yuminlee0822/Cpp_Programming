@@ -1,0 +1,25 @@
+﻿#include <iostream>
+
+using namespace std;
+
+template <class T> bool equals(T* a, T* b, int size) {
+	for (int i = 0; i < size; i++) {
+		if (a[i] >= 'A' && a[i] <= 'Z' || a[i] >= 'a' && a[i] <= 'z') {
+			if (!(a[i] == b[i] || a[i] + 'a' - 'A' == b[i] || a[i] == b[i] + 'a' - 'A')) return false;
+		}
+		else if(a[i] != b[i]) return false;
+	}
+	return true;
+}
+
+int main() {
+	int x[] = { 3, 5, 9, 7 };
+	int y[] = { 3, 5, 7, 9 };
+	if (equals(x, y, 4)) cout << "같다." << endl;
+	else cout << "다르다" << endl;
+
+	char c[] = { 'j', 'a', 'v', 'a' };
+	char d[] = { 'j', 'a', 'v', 'A' };
+	if (equals(c, d, 3)) cout << "같다." << endl;
+	else cout << "다르다" << endl;
+}
